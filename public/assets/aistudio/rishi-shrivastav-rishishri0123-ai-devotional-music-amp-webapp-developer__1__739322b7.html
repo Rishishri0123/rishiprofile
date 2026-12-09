@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rishi Shrivastav (@Rishishri0123) — AI Devotional Music &amp; Web/App Developer</title>
+  <meta
+    name="description"
+    content="Official profile of Rishi Shrivastav (@Rishishri0123) — AI devotional music creator (आदि अनंत शिव - Om Namah Shivaya) and web/app developer learning to code."
+  />
+  <style>
+    :root {
+      --bg: #070913;
+      --bg-elevated: rgba(16, 21, 40, 0.84);
+      --card: rgba(12, 16, 31, 0.92);
+      --text: #f4f6ff;
+      --muted: #a6b1cc;
+      --primary: #7c5cff;
+      --primary-glow: rgba(124, 92, 255, 0.35);
+      --secondary: #22d3ee;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient harmonic & code glow */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(124, 92, 255, 0.24), transparent 45%),
+        radial-gradient(circle at 85% 14%, rgba(34, 211, 238, 0.18), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.16), transparent 50%),
+        linear-gradient(180deg, #070913 0%, #0a0e1d 100%);
+    }
+
+    .orbit-ring {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: min(76vw, 620px);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 1px dashed rgba(124, 92, 255, 0.22);
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      pointer-events: none;
+      animation: spinSlow 42s linear infinite;
+    }
+
+    .orbit-ring::after {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border-radius: 50%;
+      border: 1px solid rgba(34, 211, 238, 0.14);
+    }
+
+    @keyframes spinSlow {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Top Navigation */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 9, 19, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      color: var(--secondary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 1.5rem;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      margin-bottom: 1.75rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #c7d2fe;
+      background: rgba(124, 92, 255, 0.16);
+      border: 1px solid rgba(124, 92, 255, 0.4);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4.5vw, 3rem);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.85rem;
+      background: linear-gradient(95deg, #ffffff 10%, #c4b5fd 55%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: clamp(0.96rem, 1.5vw, 1.06rem);
+      max-width: 60ch;
+      margin-bottom: 1.35rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #5741e6);
+      color: #ffffff;
+      box-shadow: 0 8px 22px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(124, 92, 255, 0.48);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.45);
+    }
+
+    /* 3D Acoustic & Code Core Card */
+    .visual-stage {
+      background: radial-gradient(circle at 30% 20%, rgba(124, 92, 255, 0.25), rgba(8, 11, 22, 0.95));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.9rem;
+    }
+
+    .cube-scene {
+      width: 110px;
+      height: 110px;
+      perspective: 600px;
+      margin: 0.25rem auto;
+    }
+
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: rotateCube 12s infinite linear;
+    }
+
+    .cube-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      border: 1px solid rgba(103, 232, 249, 0.45);
+      background: rgba(124, 92, 255, 0.14);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #e0f2fe;
+    }
+
+    .face-front  { transform: translateZ(55px); }
+    .face-back   { transform: rotateY(180deg) translateZ(55px); }
+    .face-right  { transform: rotateY(90deg) translateZ(55px); }
+    .face-left   { transform: rotateY(-90deg) translateZ(55px); }
+    .face-top    { transform: rotateX(90deg) translateZ(55px); }
+    .face-bottom { transform: rotateX(-90deg) translateZ(55px); }
+
+    @keyframes rotateCube {
+      0%   { transform: rotateX(-20deg) rotateY(0deg); }
+      50%  { transform: rotateX(20deg) rotateY(180deg); }
+      100% { transform: rotateX(-20deg) rotateY(360deg); }
+    }
+
+    .wave-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      height: 30px;
+    }
+
+    .wave-bars span {
+      width: 5px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--secondary), var(--primary));
+      animation: pulseBar 1.4s ease-in-out infinite;
+    }
+
+    .wave-bars span:nth-child(2) { animation-delay: 0.15s; height: 22px; }
+    .wave-bars span:nth-child(3) { animation-delay: 0.3s; height: 28px; }
+    .wave-bars span:nth-child(4) { animation-delay: 0.45s; height: 18px; }
+    .wave-bars span:nth-child(5) { animation-delay: 0.6s; height: 25px; }
+    .wave-bars span:nth-child(6) { animation-delay: 0.75s; height: 14px; }
+
+    @keyframes pulseBar {
+      0%, 100% { transform: scaleY(0.55); opacity: 0.75; }
+      50% { transform: scaleY(1.2); opacity: 1; }
+    }
+
+    .stage-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.35rem, 3.5vw, 2rem);
+      margin-bottom: 1.75rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    h2 {
+      font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive 3-column -> 2-column -> 1-column Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(124, 92, 255, 0.55);
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #67e8f9;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .card h3 {
+      font-size: 1.06rem;
+      margin-bottom: 0.35rem;
+      line-height: 1.35;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card-link {
+      color: #67e8f9;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Learning & Craft Strip */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .pillar-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+    }
+
+    .pillar-box h3 {
+      font-size: 1.04rem;
+      margin-bottom: 0.35rem;
+      color: #e9d5ff;
+    }
+
+    .pillar-box p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 0.5rem 0 1rem;
+    }
+
+    /* Tablet Breakpoint */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 600px) {
+      .nav {
+        padding: 0.65rem 1rem;
+      }
+
+      .container {
+        padding: 1rem 0.9rem 3rem;
+      }
+
+      .grid,
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-group .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="orbit-ring" aria-hidden="true"></div>
+
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#">Rishi Shrivastav<span>.</span></a>
+      <div class="nav-links">
+        <a href="#music">AI Music</a>
+        <a href="#github">GitHub &amp; Dev</a>
+        <a href="#journey">Craft</a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">AI Devotional Sound • Web &amp; App Builder</span>
+        <h1>Rishi Shrivastav</h1>
+        <p class="hero-copy">
+          I create AI-assisted devotional and meditation music—uploaded to YouTube and submitted for review on FreshTunes—while building websites and apps and learning coding and software development.
+        </p>
+        <div class="cta-group">
+          <a class="btn btn-primary" href="http://www.youtube.com/watch?v=zN8ukOEDh9c" target="_blank" rel="noopener noreferrer">
+            Listen to आदि अनंत शिव
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/Rishishri0123" target="_blank" rel="noopener noreferrer">
+            GitHub (@Rishishri0123)
+          </a>
+          <a class="btn btn-secondary" href="https://www.youtube.com/@RISHISHRIVASTAV-n3g" target="_blank" rel="noopener noreferrer">
+            YouTube Channel
+          </a>
+        </div>
+      </div>
+
+      <div class="visual-stage" aria-label="3D harmonic cube and soundwave visual">
+        <div class="cube-scene">
+          <div class="cube">
+            <div class="cube-face face-front">SHIVA</div>
+            <div class="cube-face face-back">CODE</div>
+            <div class="cube-face face-right">WEB</div>
+            <div class="cube-face face-left">APP</div>
+            <div class="cube-face face-top">AI SOUND</div>
+            <div class="cube-face face-bottom">RISHI</div>
+          </div>
+        </div>
+        <div class="wave-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="stage-caption">
+          Blending devotional soundscapes with hands-on web &amp; app development.
+        </p>
+      </div>
+    </header>
+
+    <section id="music">
+      <div class="section-header">
+        <h2>AI Music &amp; Releases</h2>
+        <span class="section-sub">YouTube uploads &amp; FreshTunes review</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="pill">YouTube Release</span>
+            <h3>आदि अनंत शिव - Om Namah Shivaya</h3>
+            <p>Devotional rock and meditation bhajan by Rishi Shrivastav, moving from calm stillness to Rudra/Tandav energy and peaceful surrender.</p>
+          </div>
+          <a class="card-link" href="http://www.youtube.com/watch?v=zN8ukOEDh9c" target="_blank" rel="noopener noreferrer">
+            Watch on YouTube &rarr;
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="pill">YouTube Channel</span>
+            <h3>RISHI (@RISHISHRIVASTAV-n3g)</h3>
+            <p>Official channel for devotional bhajans, meditative compositions, and AI music creations by Rishi Shrivastav.</p>
+          </div>
+          <a class="card-link" href="https://www.youtube.com/@RISHISHRIVASTAV-n3g" target="_blank" rel="noopener noreferrer">
+            Open Channel &rarr;
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="pill">Review Status</span>
+            <h3>FreshTunes</h3>
+            <p>The music is for review on FreshTunes.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="github">
+      <div class="section-header">
+        <h2>GitHub Profiles &amp; Coding Work</h2>
+        <span class="section-sub">Websites, apps &amp; learning repositories</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="pill">Primary GitHub</span>
+            <h3>@Rishishri0123</h3>
+            <p>Primary GitHub account for web/app builds, repositories, and software development experiments.</p>
+          </div>
+          <a class="card-link" href="https://github.com/Rishishri0123" target="_blank" rel="noopener noreferrer">
+            Visit Rishishri0123 &rarr;
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="pill">GitHub Account 2</span>
+            <h3>@devilkali131-ux</h3>
+            <p>Additional GitHub profile hosting code projects, experiments, and development practice.</p>
+          </div>
+          <a class="card-link" href="https://github.com/devilkali131-ux" target="_blank" rel="noopener noreferrer">
+            Visit devilkali131-ux &rarr;
+          </a>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="pill">GitHub Account 3</span>
+            <h3>@rishishrivastav16-design</h3>
+            <p>GitHub profile under my full name handle for web design, interface ideas, and learning builds.</p>
+          </div>
+          <a class="card-link" href="https://github.com/rishishrivastav16-design" target="_blank" rel="noopener noreferrer">
+            Visit rishishrivastav16-design &rarr;
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="section-header">
+        <h2>What I’m Building &amp; Learning</h2>
+        <span class="section-sub">Two creative tracks, one consistent identity</span>
+      </div>
+      <div class="pillars">
+        <div class="pillar-box">
+          <h3>AI Devotional Music &amp; Visuals</h3>
+          <p>Crafting devotional and meditative tracks with AI tools, shaping mood transitions, and sharing releases on YouTube while the music is for review on FreshTunes.</p>
+        </div>
+        <div class="pillar-box">
+          <h3>Websites, Apps &amp; Coding Growth</h3>
+          <p>Building responsive web pages and apps step by step while learning core programming fundamentals, layouts, and deployment workflows.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; <span id="year"></span> Rishi Shrivastav (@Rishishri0123) • AI Music &amp; Web/App Development
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
